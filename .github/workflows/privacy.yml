@@ -1,0 +1,35 @@
+name: privacy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      # Names of people, accounts and other projects. Without it the scans
+      # fail on purpose: CI must never pass without checking private terms.
+      PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the history scan needs every commit
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Planted-leak tests
+        run: python -m unittest discover -s tests/privacy -v
+      - name: Scan tracked files
+        run: python scripts/privacy_check.py tracked
+      - name: Scan history of every branch
+        run: python scripts/privacy_check.py history --all
