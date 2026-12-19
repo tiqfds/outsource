@@ -1,0 +1,14 @@
+# Secrets, and the private-terms list the privacy checker reads from .env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Claude Code state, including role worktrees (nested repos)
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
