@@ -1,0 +1,5 @@
+# LF everywhere, so a Windows checkout can't break a shebang ("python3\r").
+* text=auto eol=lf
+
+# Hooks have no extension; make sure they're always treated as text.
+hooks/* text eol=lf

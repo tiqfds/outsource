@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a commit whose added lines, file names or author leak personal data.
+exec "$(dirname "$0")/run-privacy-check" staged

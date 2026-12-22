@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs scripts/privacy_check.py with the first working Python 3.9+.
+# Used by the pre-commit and commit-msg hooks. Install them with:
+#   git config core.hooksPath hooks
+root=$(git rev-parse --show-toplevel) || exit 2
+for py in python3 python; do
+    # Skip stubs that exist but don't run, such as the Windows Store alias.
+    if "$py" -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
+        exec "$py" "$root/scripts/privacy_check.py" "$@"
+    fi
+done
+echo "privacy hook: no working python3 or python (3.9+) found; commit blocked." >&2
+exit 2

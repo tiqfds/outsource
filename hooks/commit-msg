@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a commit whose message leaks personal data.
+exec "$(dirname "$0")/run-privacy-check" commit-msg "$1"
