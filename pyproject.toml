@@ -1,0 +1,16 @@
+[project]
+name = "outsource"
+version = "0.0.0"
+description = "Let your AI assistants work with each other."
+readme = "README.md"
+license = "FSL-1.1-MIT"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.11"
+dependencies = ["mcp==2.4.1"]
+
+[project.scripts]
+outsource = "outsource.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
