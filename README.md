@@ -43,7 +43,6 @@ Your key and settings stay in a folder called `.outsource` in your home folder, 
 You need:
 
 - [Claude Code](https://code.claude.com/docs/en/setup), the version of Claude that works on code. outsource asks before it sends a job, and Claude Code can show that question box.
-- [Git](https://git-scm.com/downloads), which downloads outsource.
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs outsource. It also gets Python 3.11 or newer if you don't have it.
 - A Cursor key: a private code that lets outsource start work on your Cursor account. You can create one on [Cursor's API keys page](https://grok.com/dashboard/api-keys).
 
@@ -52,7 +51,7 @@ You need:
 Run these in a terminal:
 
 ```text
-uv tool install git+https://github.com/tiqfds/outsource
+uv tool install outsource
 uv tool update-shell
 ```
 
@@ -255,7 +254,7 @@ tests/             server, setup, and settings tests
 tests/privacy/     planted-leak tests for the privacy checker
 hooks/             git hooks that block commits with personal data
 scripts/           the privacy checker, and a timer for the tools
-.github/workflows/ CI for the tests and the privacy scans
+.github/workflows/ CI for the tests and the privacy scans, and publishing to PyPI
 ```
 
 ### Contributing
@@ -270,7 +269,7 @@ They need Python 3.9 or newer. Run the tests above before you open a pull reques
 
 ### License
 
-outsource is source available under the [Functional Source License (FSL-1.1-MIT)](LICENSE.md). In plain words:
+outsource is source available under the [Functional Source License (FSL-1.1-MIT)](https://github.com/tiqfds/outsource/blob/main/LICENSE.md). In plain words:
 
 - It's free to use, including at work. You can read the code, change it and share it.
 - You can't use it to make a competing commercial product or service.

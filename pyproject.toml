@@ -1,6 +1,6 @@
 [project]
 name = "outsource"
-version = "0.0.0"
+version = "0.1.0"
 description = "Let your AI assistants work with each other."
 readme = "README.md"
 license = "FSL-1.1-MIT"
